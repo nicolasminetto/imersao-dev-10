@@ -1,0 +1,58 @@
+[
+    {
+        "nome": "Super Metroid",
+        "descricao": "Super Metroid é um jogo eletrônico de ação-aventura lançado em 1994 para o Super Nintendo Entertainment System. É o terceiro jogo da série Metroid e foi desenvolvido para a Nintendo pela sua subsidiária, R&D1. Super Metroid é uma sequência direta de Metroid II: Return of Samus de 1991.",
+        "ano": 1994,
+        "link": "https://www.nintendo.com/pt-pt/Jogos/Super-Nintendo/Super-Metroid-279613.html",
+        "imagem": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/super_nintendo_5/H2x1_SNES_SuperMetroid_image1600w.jpg"
+    },
+    {
+        "nome": "Super Mario All-Stars",
+        "descricao": "Uma compilação que inclui remakes dos quatro primeiros jogos da série Super Mario, lançados originalmente no NES, com gráficos e som aprimorados para o Super Nintendo.",
+        "ano": 1993,
+        "link": "https://pt.wikipedia.org/wiki/Super_Mario_All-Stars",
+        "imagem": "https://m.media-amazon.com/images/I/71+c09edRbL._AC_UF1000,1000_QL80_.jpg"
+    },
+    {
+        "nome": "Kirby Super Star",
+        "descricao": "Conhecido como Kirby's Fun Pak na Europa, este jogo é uma coleção de oito jogos em um, apresentando diversas aventuras e modos de jogo com o icônico personagem rosa da Nintendo.",
+        "ano": 1996,
+        "link": "https://pt.wikipedia.org/wiki/Kirby_Super_Star",
+        "imagem": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiRCYPDtzx8XEZOVPBZ7Ic5RH6Ly9yTLaZpqp95C90ZamJt_ODVQymcmIXouxyDmKa737-lW1L3n8KU_rWO3sq7UNzh5Lgx1X54FH7WQ&s=10"
+    },
+    {
+        "nome": "Demon’s Crest",
+        "descricao": "Um jogo de plataforma e ação com elementos de RPG, onde o jogador controla o demônio Firebrand. É conhecido por sua atmosfera sombria e jogabilidade não linear.",
+        "ano": 1994,
+        "link": "https://pt.wikipedia.org/wiki/Demon%27s_Crest",
+        "imagem": "https://upload.wikimedia.org/wikipedia/en/2/21/Demonscrest_us.jpg"
+    },
+    {
+        "nome": "Super Adventure Island 2",
+        "descricao": "Diferente dos jogos anteriores da série, este título incorpora elementos de RPG e aventura, com um mapa-múndi para explorar e itens para coletar, similar a jogos como Zelda.",
+        "ano": 1994,
+        "link": "https://pt.wikipedia.org/wiki/Super_Adventure_Island_II",
+        "imagem": "https://upload.wikimedia.org/wikipedia/en/b/b4/Super_Adventure_Island_II.jpg"
+    },
+    {
+        "nome": "Joe and Mac 2: Lost in the Tropics",
+        "descricao": "Uma sequência do jogo de arcade, onde os homens das cavernas Joe e Mac partem em uma aventura com elementos de plataforma e um mapa-múndi que permite escolher as fases.",
+        "ano": 1994,
+        "link": "https://pt.wikipedia.org/wiki/Joe_%26_Mac_2:_Lost_in_the_Tropics",
+        "imagem": "https://upload.wikimedia.org/wikipedia/en/7/71/JapaneseJoeandMacBoxArt.jpg"
+    },
+    {
+        "nome": "Super Ghouls 'n Ghosts",
+        "descricao": "Um desafiador jogo de plataforma de ação onde o cavaleiro Arthur deve mais uma vez resgatar a princesa do imperador Sardius. Famoso por sua alta dificuldade e jogabilidade clássica.",
+        "ano": 1991,
+        "link": "https://pt.wikipedia.org/wiki/Super_Ghouls_%27n_Ghosts",
+        "imagem": "https://upload.wikimedia.org/wikipedia/en/3/35/GhoulsSNES_boxart.JPG"
+    },
+    {
+        "nome": "Tiny Toon Adventures: Buster Busts Loose",
+        "descricao": "Baseado no popular desenho animado, este jogo de plataforma da Konami coloca o jogador no controle de Perninha (Buster Bunny) através de fases variadas e cheias de ação.",
+        "ano": 1992,
+        "link": "https://pt.wikipedia.org/wiki/Tiny_Toon_Adventures:_Buster_Busts_Loose!",
+        "imagem": "https://upload.wikimedia.org/wikipedia/en/5/5d/Buster_Busts_Loose_box_art.jpg"
+    }
+]

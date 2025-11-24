@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100..900;1,100..900&family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box; /* Garante que padding e border não aumentem a largura/altura final do elemento. */
+}
+
+:root {
+    --primary-color: #ffffff; /* Cor primária para elementos de destaque. */
+    --secondary-color: #d8d8d8; /* Cor secundária, usada para texto principal. */
+    --tertiary-color: #9aa0a6; /* Cor terciária, usada para texto de apoio e bordas. */
+    --bg-color: #202124; /* Cor de fundo principal da página. */
+}
+
+body {
+    margin: 0; /* Remove a margem padrão do navegador. */
+    background: var(--bg-color); /* Define a cor de fundo do corpo da página. */
+    color: var(--secondary-color); /* Define a cor padrão do texto. */
+    font-family: "Poppins", sans-serif; /* Define a família de fontes para toda a página. */
+}
+
+header {
+    padding: 2rem 1rem; /* Espaçamento interno (2rem em cima/baixo, 1rem nos lados). */
+    display: flex; /* Ativa o layout flexbox para alinhar os itens. */
+    align-items: center; /* Centraliza os itens verticalmente. */
+    justify-content: space-around; /* Distribui os itens com espaço ao redor deles. */
+    position: sticky; /* Faz o cabeçalho "grudar" no topo ao rolar a página. */
+    top: 0; /* Define a posição do cabeçalho "grudado" no topo. */
+    background: var(--bg-color); /* Define a cor de fundo do cabeçalho. */
+    z-index: 10; /* Garante que o cabeçalho fique acima de outros elementos. */
+    border-bottom: 1px solid var(--bg-color); /* Adiciona uma linha sutil na parte inferior. */
+    gap: 1rem; /* Define um espaço entre os elementos filhos diretos (h1 e div). */
+}
+
+header h1 {
+    font-size: 1.5rem; /* Define o tamanho da fonte. */
+    font-family: "Press Start 2P", system-ui;
+    margin: 0; /* Remove a margem padrão do h1. */
+    white-space: nowrap; /* Impede que o texto quebre em várias linhas. */
+}
+header h1:hover {
+    cursor: pointer; /* Muda o cursor para uma "mãozinha" ao passar o mouse. */
+    opacity: 0.8; /* Deixa o título levemente transparente ao passar o mouse. */
+    transition: opacity 0.2s ease; /* Adiciona uma transição suave. */
+}
+
+
+div input {
+    padding: 0.375rem 0.75rem; /* Espaçamento interno do campo de texto. */
+    border-radius: 1rem; /* Arredonda as bordas. */
+    border: 1px solid var(--tertiary-color); /* Define a cor e espessura da borda. */
+    background: var(--bg-color); /* Define a cor de fundo. */
+    font-family: inherit; /* Herda a fonte do elemento pai (body). */
+    font-size: 1.5rem; /* Define o tamanho da fonte do texto digitado. */
+    transition: all 0.2s ease; /* Adiciona uma transição suave para todas as propriedades. */
+    width: 30rem; /* Define a largura do campo. */
+    color: var(--secondary-color); /* Define a cor do texto digitado. */
+    margin-right: .5rem; /* Adiciona uma margem à direita para separar do botão. */
+}
+
+div input::placeholder {
+    font-size: 1.2rem; /* Define o tamanho da fonte do texto de placeholder. */
+    font-weight: 300; /* Define o peso da fonte (mais leve). */
+    color: var(--tertiary-color); /* Define a cor do texto de placeholder. */
+}
+
+div input:focus {
+    outline: none; /* Remove a borda de foco padrão do navegador. */
+    border-color: var(--bg-color); /* Muda a cor da borda ao focar. */
+    box-shadow: 0 0 0 0.1rem var(--tertiary-color); /* Adiciona um "brilho" (sombra) para indicar foco. */
+}
+
+#botao-busca,
+#botao-ordenar-ano {
+    padding: 1rem 2rem; /* Espaçamento interno do botão. */
+    border-radius: 1rem; /* Arredonda as bordas. */
+    border: none; /* Remove a borda padrão. */
+    cursor: pointer; /* Muda o cursor para uma "mãozinha" ao passar o mouse. */
+    font-family: inherit; /* Herda a fonte do elemento pai. */
+    font-weight: 500; /* Define o peso da fonte. */
+    font-size: 1rem; /* Define o tamanho da fonte. */
+    white-space: nowrap; /* Impede que o texto do botão quebre. */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Transição suave para cor de fundo e texto. */
+    background-color: var(--bg-color); /* Cor de fundo do botão. */
+    color: var(--secondary-color); /* Cor do texto do botão. */
+    border: 1px solid var(--bg-color); /* Adiciona uma borda sutil. */
+}
+
+#botao-busca:hover,
+#botao-ordenar-ano:hover {
+    background-color: var(--primary-color); /* Muda a cor de fundo ao passar o mouse. */
+    color: var(--bg-color); /* Muda a cor do texto ao passar o mouse. */
+    box-shadow: 0 0 0 0.1rem var(--primary-color); /* Adiciona um "brilho" ao redor do botão. */
+}
+
+#botao-busca:active,
+#botao-ordenar-ano:active {
+    transform: scale(0.98); /* Efeito de "pressionar" o botão ao clicar. */
+}
+
+main {
+    overflow-y: scroll; /* Adiciona uma barra de rolagem vertical se o conteúdo exceder a altura. */
+    max-width: 80rem; /* Define a largura máxima do conteúdo principal. */
+    margin: 0 auto; /* Centraliza o conteúdo principal na página. */
+    margin-top: 2rem; /* Adiciona uma margem no topo. */
+    height: calc(100vh - 10rem - 4rem); /* Calcula a altura para preencher a tela, descontando cabeçalho e rodapé. */
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Cria 4 colunas de largura igual */
+    gap: 1.5rem; /* Espaço entre os cards */
+    padding: 0 1rem; /* Espaçamento para não colar nas bordas */
+}
+
+article {
+    background: #2d2e30; /* Fundo para criar a "caixa" */
+    border-radius: 8px; /* Bordas arredondadas para o card */
+    padding: 1rem; /* Espaçamento interno */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para dar profundidade */
+    transition: transform 0.3s ease; /* Transição suave. */
+    display: flex;
+    flex-direction: column;
+}
+
+article:hover {
+    transform: scale(1.01); /* Aumenta levemente o tamanho ao passar o mouse. */
+    cursor: pointer; /* Muda o cursor para indicar que é clicável. */
+}
+
+article h2 {
+    margin-top: 0; /* Remove a margem superior padrão. */
+    font-family: "Press Start 2P", system-ui;
+    font-size: calc(1.6rem - 10px); /* Tamanho da fonte do título. */
+    border-bottom: none; /* Sem linha inferior. */
+    padding-bottom: 0; /* Sem espaçamento interno inferior. */
+    color: var(--primary-color); /* Cor do título. */
+}
+
+article img {
+    width: 100%; /* Faz a imagem ocupar toda a largura do card */
+    height: auto; /* Mantém a proporção da imagem */
+    border-radius: 4px; /* Arredonda as bordas da imagem */
+    margin-bottom: 1rem; /* Adiciona um espaço entre a imagem e o texto abaixo */
+}
+
+article p {
+    margin: 0.5rem 0; /* Margem vertical para o parágrafo. */
+    line-height: 1.6; /* Altura da linha para melhor legibilidade. */
+    font-size: 1rem; /* Tamanho da fonte do parágrafo. */
+    margin-bottom: 0.5rem; /* Margem inferior. */
+    color: var(--secondary-color); /* Cor do texto. */
+}
+
+.card-description {
+    /* Garante que o texto cresça o necessário para caber a descrição */
+    flex-grow: 1;
+}
+
+/* Estilo para a descrição quando expandida */
+.card-description.expanded {
+    -webkit-line-clamp: unset; /* Remove o limite de linhas */
+}
+
+/* Botão "Ver mais" */
+.ver-mais-btn {
+    display: none; /* Oculto por padrão, o JS decide quando mostrar */
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.25rem 0;
+    margin-top: 0.5rem;
+}
+
+article p strong {
+    color: var(--tertiary-color); /* Cor para texto em negrito dentro do parágrafo. */
+    font-weight: 400; /* Peso da fonte (normal). */
+}
+
+article a {
+    color: var(--primary-color); /* Cor dos links. */
+    text-decoration: none; /* Remove o sublinhado padrão dos links. */
+    font-weight: 200; /* Peso da fonte (mais leve). */
+}
+
+article a:hover {
+    text-decoration: underline; /* Adiciona sublinhado ao passar o mouse. */
+}
+
+.footer {
+    position: absolute; /* Posicionamento absoluto em relação ao body. */
+    bottom: 0; /* Alinha o rodapé na parte inferior da página. */
+    left: 0; /* Alinha o rodapé à esquerda. */
+    width: 100%; /* Faz o rodapé ocupar toda a largura. */
+    color: var(--tertiary-color); /* Cor do texto do rodapé. */
+    background-color: var(--bg-color); /* Cor de fundo do rodapé. */
+    padding: 15px 20px; /* Espaçamento interno. */
+    border-top: 1px solid #3c4043; /* Linha superior para separar do conteúdo. */
+    font-size: 0.8rem; /* Tamanho da fonte menor para o rodapé. */
+}
+
+.footer-location {
+    color: #9aa0a6; /* Cor para o texto de localização (não usado no HTML atual). */
+    margin-bottom: 10px; /* Margem inferior (não usado no HTML atual). */
+}
+
+.footer-links {
+    list-style: none; /* Remove os marcadores de lista (bolinhas). */
+    display: flex; /* Ativa o layout flexbox. */
+    flex-wrap: wrap; /* Permite que os itens quebrem para a próxima linha se não houver espaço. */
+    justify-content: center; /* Centraliza os links horizontalmente. */
+    gap: 15px; /* Espaço entre os links. */
+}
+
+.footer-links a {
+    color: var(--secondary-color); /* Cor dos links no rodapé. */
+    text-decoration: none; /* Remove o sublinhado. */
+    transition: color 0.2s; /* Transição suave para a cor do texto. */
+}
+
+.footer-links a:hover {
+    color: var(--primary-color); /* Muda a cor do link ao passar o mouse (variável --accent-color não definida, usei --primary-color). */
+}
+
+@media (max-width: 768px) {
+    header { /* Estilos para telas com largura máxima de 768px (tablets). */
+        flex-direction: column; /* Empilha os itens do cabeçalho verticalmente. */
+        padding: 1rem; /* Reduz o espaçamento interno. */
+    }
+
+    .card-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em tablets */
+    }
+
+    .card-description {
+        display: -webkit-box; /* Necessário para o line-clamp funcionar */
+        -webkit-line-clamp: 4; /* Limita o texto a 4 linhas */
+        -webkit-box-orient: vertical;  
+        overflow: hidden; /* Esconde o resto do texto */
+        text-overflow: ellipsis; /* Adiciona "..." no final */
+    }
+
+    header h1 {
+        text-align: center; /* Centraliza o título. */
+        margin-bottom: 1rem; /* Adiciona margem abaixo do título. */
+    }
+
+    div input {
+        width: 90vw; /* Faz o campo de busca ocupar 90% da largura da tela. */
+        font-size: 1.2rem; /* Reduz o tamanho da fonte. */
+    }
+
+    main {
+        padding: 0 1rem; /* Adiciona espaçamento lateral ao conteúdo principal. */
+    }
+
+    article:hover {
+        transform: none; /* Remove o efeito de zoom em dispositivos touch para evitar problemas. */
+    }
+}
+
+@media (max-width: 480px) {
+    .card-container {
+        grid-template-columns: 1fr; /* 1 coluna em celulares */
+    }
+
+    .card-description {
+        -webkit-line-clamp: 3; /* Em telas menores, limita a 3 linhas */
+    }
+
+    header h1 { /* Estilos para telas com largura máxima de 480px (celulares). */
+        font-size: 1rem; /* Reduz ainda mais o tamanho da fonte do título. */
+        max-width: 70%; /* Limita a largura máxima do título. */
+        word-wrap: break-word; /* Permite que o título quebre em várias linhas se for muito longo. */
+    }
+
+    div input,
+    div input::placeholder {
+        font-size: 1rem; /* Reduz o tamanho da fonte do input e do placeholder. */
+    }
+
+    article h2 {
+        font-size: calc(1.3rem - 5px); /* Reduz o tamanho da fonte dos títulos dos artigos. */
+    }
+
+    div {
+        display: flex; /* Garante que o container do input/botão seja flex. */
+        align-items: center; /* Centraliza os itens. */
+        justify-content: center; /* Centraliza os itens. */
+        flex-direction: column; /* Empilha o input e o botão verticalmente. */
+        gap: 0.5rem; /* Espaço entre o input e o botão. */
+    }
+
+    .footer {
+        display: none; /* Oculta o rodapé em telas muito pequenas para economizar espaço. */
+    }
+
+    button {
+        margin-top: 1rem; /* Adiciona margem acima do botão. */
+    }
+}
+
+/* Estilos para o Modal de Card Isolado */
+#modal-overlay {
+    position: fixed; /* Fica fixo na tela, mesmo com scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Fundo preto semi-transparente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000; /* Garante que fique acima de tudo */
+    padding: 1rem;
+    cursor: pointer; /* Indica que clicar fora fecha o modal */
+}
+
+.modal-content {
+    background: #2d2e30; /* Mesmo fundo dos cards */
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 600px; /* Largura máxima do modal */
+    width: 100%;
+    max-height: 90vh; /* Altura máxima */
+    overflow-y: auto; /* Adiciona scroll se o conteúdo for muito grande */
+    position: relative;
+    cursor: default; /* Cursor padrão dentro do modal */
+    animation: fadeInUp 0.3s ease; /* Reutiliza a animação de entrada */
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-family: "Press Start 2P", system-ui;
+}
+
+.modal-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.modal-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+    color: var(--primary-color);
+}
